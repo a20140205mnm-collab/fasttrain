@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fasttrain"
+version = "0.1.0"
+description = "Unsloth 위에 얹어 쓰는 T4 특화 학습 처리량 자동 튜너"
+readme = "README.md"
+requires-python = ">=3.9"
+# 일부러 비워 둠: Colab의 torch/transformers를 pip이 덮어쓰지 않게 하려는 것.
+# 먼저 `pip install unsloth` 를 하면 필요한 의존성이 같이 설치된다.
+dependencies = []
+
+[project.scripts]
+fasttrain = "fasttrain.cli:main"
+
+[tool.setuptools]
+packages = ["fasttrain"]
